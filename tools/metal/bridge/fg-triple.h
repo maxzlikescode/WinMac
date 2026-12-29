@@ -405,7 +405,9 @@ static void fg3_submit(int set, int made, id<MTLSharedEvent> ev, u64 value, int 
                 if (useSharp) {
                     // Per-factor adaptive sharpen: strongest at midpoint (1/2), lighter at 1/4, 3/4, 1/3, 2/3.
                     // Slightly softer base on HDR10 formats (PQ) to keep bright lights clean.
-                    const BOOL isHDR = (fg3_copy_format == MTLPixelFormatRGB10A2Unorm || fg3_copy_format == MTLPixelFormatRGBA16Float);
+                    const BOOL isHDR = (fg3_copy_format == MTLPixelFormatBGR10A2Unorm ||
+                                        fg3_copy_format == MTLPixelFormatRGB10A2Unorm ||
+                                        fg3_copy_format == MTLPixelFormatRGBA16Float);
                     float base = (count == 4) ? ((i == 1) ? 0.20f : 0.12f) : 0.15f;
                     float strength = isHDR ? (base * 0.85f) : base;
                     [e setFragmentBytes:&strength length:sizeof(strength) atIndex:0];
